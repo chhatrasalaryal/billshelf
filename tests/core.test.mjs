@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import * as C from '../js/core.js';
-const b = { id: 'b', taxMode: 'gst', state: '29', currency: 'INR', cols: { qty: true, disc: true } };
+const b = { id: 'b', credit: true, taxMode: 'gst', state: '29', currency: 'INR', cols: { qty: true, disc: true } };
 const L = (qty, rate, tax, o) => ({ qty, rate, tax, ...o });
 test('rounding', () => { assert.equal(C.round(1.005), 1.01); assert.equal(C.round(3 * 1.115), 3.35); assert.equal(C.round(-2.345), -2.35); });
 test('intra-state splits CGST and SGST', () => { const c = C.calc({ pos: '29', lines: [L(2, 500, 18)] }, b); assert.deepEqual([c.taxable, c.cgst, c.sgst, c.igst, c.total], [1000, 90, 90, 0, 1180]); });
@@ -25,3 +25,4 @@ test('status: part, credit note, overdue', () => {
   assert.equal(C.statusOf(d, b, [], '2027-01-01').key, 'overdue'); assert.equal(C.statusOf({ ...d, due: '' }, b, []).key, 'part');
   assert.equal(C.statusOf(d, b, [{ type: 'credit', fromId: 'i', status: 'issued', lines: [L(1, 60, 0)] }]).key, 'paid'); });
 test('csv is safe and round-trips', () => { assert.match(C.csv([['=1+1', -5]]), /'=1\+1,-5/); assert.deepEqual(C.parseCsv('a,"b ""x"", c"\r\n1,2'), [['a', 'b "x", c'], ['1', '2']]); });
+test('without credit a finished bill has no balance and is never overdue', () => { const s = C.statusOf({ id: 'i', type: 'inv', status: 'issued', due: '2020-01-01', lines: [L(1, 100, 0)] }, { ...b, credit: false }, []); assert.deepEqual([s.key, s.balance, s.total], ['issued', 0, 100]); });

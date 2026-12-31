@@ -65,10 +65,10 @@ export function applyBill(b, d, biz, items = [], parties = [], change = false) {
   if (Array.isArray(b?.charges)) d.charges = b.charges.filter(x => pos(x?.amount)).slice(0, 10).map(x => ({ label: str(x.label, 60) || 'Extra charge', amount: String(pos(x.amount)), tax: String((d.charges || []).find(o => o.label === x.label)?.tax ?? biz.defaultTax ?? 0) }));
   if (typeof b?.taxIncluded === 'boolean' && biz.taxMode !== 'none') d.inclusive = b.taxIncluded;
   if (!change && /^\d{4}-\d{2}-\d{2}$/.test(b?.date || '') && iso(new Date(b.date + 'T12:00')) === b.date) d.date = b.date;
-  if (pos(b?.dueDays) !== null && pos(b.dueDays) < 3650) d.due = addDays(d.date, Math.round(pos(b.dueDays)));
+  if ((biz.credit || d.type === 'quote') && pos(b?.dueDays) !== null && pos(b.dueDays) < 3650) d.due = addDays(d.date, Math.round(pos(b.dueDays)));
   if (str(b?.notes, 1000)) d.notes = str(b.notes, 1000);
-  if (pos(b?.paid) && d.type === 'inv') d.payments = [{ id: 'adv' + Date.now(), date: d.date, amount: pos(b.paid), mode: 'Cash', ref: 'Advance' }];
+  if (biz.credit && pos(b?.paid) && d.type === 'inv') d.payments = [{ id: 'adv' + Date.now(), date: d.date, amount: pos(b.paid), mode: 'Cash', ref: 'Advance' }];
   const unsure = (Array.isArray(b?.unsure) ? b.unsure : []).map(u => str(u, 80)).filter(Boolean).slice(0, 5);
-  return { found: lines.length, unsure, check: [...(p.name ? [] : ['the customer’s name']), ...d.lines.filter(l => l.name && l.rate === '').map(l => `the price of ${l.name}`)] };
+  return { found: lines.length, unsure, left: !biz.credit && !change && d.type === 'inv' ? pos(b?.paid) || 0 : 0, check: [...(p.name ? [] : ['the customer’s name']), ...d.lines.filter(l => l.name && l.rate === '').map(l => `the price of ${l.name}`)] };
 }
 export const docType = b => DOC_TYPES[b?.type] ? b.type : 'inv';

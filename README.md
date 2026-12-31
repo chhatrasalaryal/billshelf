@@ -11,7 +11,7 @@ Invoices for every business you run. Each business is its own ledger with its ow
 - Invoices, quotations, proformas, delivery challans, purchase orders, credit notes
 - GST (CGST/SGST/UTGST/IGST, inclusive prices, reverse charge, LUT, composition), VAT or any single tax, or no tax
 - 7 designs on A4, A5, US Letter, 80 mm and 58 mm till rolls; PDF with selectable text
-- UPI QR, part payments, overdue list, repeat reminders, sales register and HSN exports
+- UPI QR, repeat reminders, optional credit (due dates, part payments, overdue list; off by default), sales register and HSN exports
 - Works offline and installs on a phone or computer
 
 It does not file returns, create e-invoices (IRN) or e-way bills, or sync between devices.

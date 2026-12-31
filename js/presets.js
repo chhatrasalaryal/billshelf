@@ -3,7 +3,7 @@ const c = (id, label, kind = 'text') => ({ id, label, kind });
 const f = (...l) => l.map(label => ({ label, value: '' }));
 export const COLORS = ['#9E1B32', '#1F5F8B', '#1B6B4A', '#6B3FA0', '#B4470F', '#0F6E75', '#8A1C6B', '#3E4A5C', '#7A5B00', '#2E3FA8'];
 export const UNITS = ['', 'pcs', 'nos', 'box', 'kg', 'g', 'ltr', 'ml', 'mtr', 'sq ft', 'sq mtr', 'hrs', 'days', 'months', 'trip', 'km', 'ton', 'dozen', 'set', 'pair', 'bag', 'plate', 'session'];
-const base = { cols: { hsn: true, qty: true, disc: false, tax: true }, custom: [], fields: [], labels: {}, terms: 'Payment is due by the date shown above.', template: 'ledger', unit: 'pcs' };
+const base = { cols: { hsn: true, qty: true, disc: false, tax: true }, custom: [], fields: [], labels: {}, terms: '', template: 'ledger', unit: 'pcs' };
 export const TRADES = {
   shop: { name: 'Shop or trading', ...base, terms: 'Goods once sold can be exchanged within 7 days with this invoice.' },
   wholesale: { name: 'Wholesale or manufacturing', ...base, cols: { ...base.cols, disc: true }, custom: [c('batch', 'Batch no.')], fields: f('PO number', 'E-way bill no.', 'Vehicle no.'), unit: 'box' },
@@ -27,9 +27,10 @@ export const LABELS = { billTo: 'Bill to', shipTo: 'Ship to', no: 'Number', date
 export const HINDI = { billTo: 'ग्राहक', shipTo: 'डिलीवरी पता', no: 'क्रमांक', date: 'दिनांक', due: 'देय तिथि', valid: 'मान्य तिथि', pos: 'आपूर्ति स्थान', sno: 'क्र.', item: 'विवरण', qty: 'मात्रा', rate: 'दर', disc: 'छूट %', tax: 'कर %', amount: 'राशि', subtotal: 'उप-योग', discount: 'छूट', taxable: 'कर योग्य राशि', roundOff: 'राउंड ऑफ', total: 'कुल', paid: 'प्राप्त', balance: 'शेष राशि', words: 'राशि शब्दों में', bank: 'बैंक विवरण', scan: 'UPI से भुगतान करें', terms: 'शर्तें', notes: 'टिप्पणी', sign: 'अधिकृत हस्ताक्षर' };
 export const SHOW = { logo: 'Logo', email: 'Email, phone and website', bank: 'Bank details', qr: 'UPI payment QR', words: 'Amount in words', hsnSummary: 'Tax summary by HSN/SAC', sign: 'Signature', terms: 'Terms', paid: 'Payments received' };
 
+export const OLD_TERMS = 'Payment is due by the date shown above.';
 export function newBiz(id, o = {}) {
   const t = TRADES[o.trade] || TRADES.other;
   return { id, name: '', trade: 'other', color: COLORS[0], currency: 'INR', taxMode: 'gst', state: '', taxId: '', address: '', email: '', phone: '', web: '', logo: '', signature: '', signName: '',
-    composition: false, inclusive: false, round: true, defaultTax: 0, taxLabel: 'VAT', fyStart: 4, dueDays: 15, formats: {}, titles: {}, bank: { name: '', acc: '', ifsc: '', branch: '' }, upi: '', notes: '', dateFormat: 'dmy',
+    composition: false, credit: false, inclusive: false, round: true, defaultTax: 0, taxLabel: 'VAT', fyStart: 4, dueDays: 15, formats: {}, titles: {}, bank: { name: '', acc: '', ifsc: '', branch: '' }, upi: '', notes: '', dateFormat: 'dmy',
     show: { logo: true, email: true, bank: true, qr: true, words: true, hsnSummary: false, sign: true, terms: true, paid: true }, paper: 'A4', font: 'IBM Plex Sans', ...structuredClone(t), ...o, name: o.name || '' };
 }

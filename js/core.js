@@ -155,7 +155,8 @@ export function upiLink(biz, amount, note) {
 export function statusOf(doc, biz, all = [], today = iso()) {
   if (doc.status !== 'issued') return { key: doc.status || 'draft', balance: 0, total: calc(doc, biz).total };
   const c = calc(doc, biz);
-  if (!DOC_TYPES[doc.type].pay) return { key: 'issued', balance: 0, total: c.total, calc: c };
+  // Without credit a finished bill is simply finished: no balance, nothing overdue.
+  if (!DOC_TYPES[doc.type].pay || !biz.credit) return { key: 'issued', balance: 0, total: c.total, calc: c };
   const credited = all.filter(x => x.type === 'credit' && x.fromId === doc.id && x.status === 'issued').reduce((s, x) => s + calc(x, x.seller || biz).total, 0);
   const balance = round(c.total - c.paid - credited, digits(c.cur));
   const key = balance <= 0 ? 'paid' : doc.due && doc.due < today ? 'overdue' : c.paid + credited > 0 ? 'part' : 'unpaid';
