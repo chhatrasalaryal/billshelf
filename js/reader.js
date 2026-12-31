@@ -4,7 +4,15 @@ const UN = 'kgs?|kilos?|g|gms?|grams?|ltrs?|litres?|liters?|ml|pcs|pieces?|nos|b
 const UMAP = { kilo: 'kg', kgs: 'kg', kilos: 'kg', gm: 'g', gms: 'g', gram: 'g', grams: 'g', hour: 'hrs', hours: 'hrs', hr: 'hrs', piece: 'pcs', pieces: 'pcs', litre: 'ltr', litres: 'ltr', liter: 'ltr', liters: 'ltr', ltrs: 'ltr', boxes: 'box', bags: 'bag', day: 'days', month: 'months', trips: 'trip', kms: 'km', tons: 'ton', tonne: 'ton', tonnes: 'ton', plates: 'plate', sessions: 'session', dozens: 'dozen', sets: 'set', pairs: 'pair', sqft: 'sq ft' };
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s, unit = u => u ? UMAP[u.toLowerCase()] || u.toLowerCase() : '';
 const N = '(\\d+(?:\\.\\d+)?)';
+// Hindi number words in Latin letters become digits, because AI often mixes up saat (7) and saath (60).
+const HN = { ek: 1, do: 2, teen: 3, char: 4, chaar: 4, paanch: 5, panch: 5, chhe: 6, che: 6, chhah: 6, saat: 7, aath: 8, nau: 9, das: 10, dus: 10, gyarah: 11, barah: 12, terah: 13, chaudah: 14, pandrah: 15, solah: 16, satrah: 17, atharah: 18, unnis: 19, bees: 20, bis: 20, pachees: 25, pachis: 25, tees: 30, tis: 30, paintees: 35, chalees: 40, chalis: 40, paintalis: 45, pachaas: 50, pachas: 50, pachpan: 55, saath: 60, sath: 60, sattar: 70, pachhattar: 75, assi: 80, nabbe: 90, dedh: 1.5, dhai: 2.5, sau: 100, hazaar: 1000, hazar: 1000 };
+export function hindiNumbers(t) {
+  const W = Object.keys(HN).sort((a, b) => b.length - a.length).join('|'), big = 'sau|hazaar|hazar|lakh';
+  return String(t).replace(new RegExp(`\\b(?:(saadhe|sadhe|sava|paune)\\s+)?(${W}|\\d+(?:\\.\\d+)?)\\s+(${big})\\b(?:\\s+(${W})\\b(?=\\s+(?:rup|rs|ka\\b|ki\\b|ke\\b)))?`, 'gi'), (_, h, n, m, r) => { const v = (HN[n.toLowerCase()] ?? +n) + ({ saadhe: .5, sadhe: .5, sava: .25, paune: -.25 }[(h || '').toLowerCase()] || 0); return String(Math.round(v * (/lakh/i.test(m) ? 1e5 : HN[m.toLowerCase()])) + (r ? HN[r.toLowerCase()] : 0)); })
+    .replace(new RegExp(`\\b(${W})(?=\\s+(?:rup[aei]|rs\\b))`, 'gi'), (_, n) => HN[n.toLowerCase()]);
+}
 export function readText(input) {
+  input = hindiNumbers(input);
   const out = { type: 'inv', customer: {}, lines: [], charges: [], discount: null, notes: '' };
   let t = ' ' + String(input).replace(/[\u20b9]|\b(?:rs|inr)\b\.?|\brupees?\b|\/-/gi, ' ').replace(/(\d),(?=\d{2,3}(?:\D|$))/g, '$1') + ' ';
   t = t.replace(/(\d+(?:\.\d+)?)\s*(k|lakhs?|lacs?)\b/gi, (_, n, k) => String(Math.round(n * (/^k$/i.test(k) ? 1e3 : 1e5))));

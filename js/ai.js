@@ -1,10 +1,10 @@
-import { AI_URL } from './config.js'; import { readText } from './reader.js';
+import { AI_URL } from './config.js'; import { readText, hindiNumbers } from './reader.js';
 export const hasAI = !!AI_URL;
 const WHY = { quota: 'Today’s free AI limit is used up. It starts again tomorrow.', slow: 'That was many requests in a minute. Wait a little.', big: 'That photo is too large.' };
 export async function photo(file) { const i = new Image(); i.src = URL.createObjectURL(file); await i.decode(); const z = Math.min(1, 1400 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = i.naturalWidth * z; c.height = i.naturalHeight * z; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .82); }
 // Returns { bill, by: 'ai' | 'app', why }
 export async function understand(q, useAI) {
-  let why = '';
+  let why = ''; q = { ...q, text: hindiNumbers(q.text || '') };
   if (hasAI && useAI) try {
     const r = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q), signal: AbortSignal.timeout(45000) }), j = await r.json().catch(() => ({}));
     if (r.ok && j.bill) return { bill: j.bill, by: 'ai' }; why = WHY[j.error] || 'The AI could not read that just now.';
