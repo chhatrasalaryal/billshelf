@@ -21,7 +21,7 @@ export function docHTML(doc, biz0, all = []) {
   const lab = k => esc(b.labels?.[k] || LABELS[k]), show = b.show || {}, type = DOC_TYPES[doc.type], p = doc.party || {};
   const thermal = b.template === 'thermal' || PAPER[b.paper]?.[1] === 0;
   const cols = { ...b.cols }, custom = b.custom || [], gst = b.taxMode === 'gst', st = statusOf(doc, b, all);
-  if (!c.lines.some(l => l.disc)) cols.disc = false;
+  if (!c.lines.some(l => l.disc)) cols.disc = false;  if (!c.lines.some(l => l.hsn)) cols.hsn = false;
   const showTax = c.taxed && cols.tax !== false, taxIdName = gst ? 'GSTIN' : b.taxMode === 'single' ? `${b.taxLabel || 'Tax'} no.` : 'Tax ID';
   const pl = s => s ? `<div class="pre">${esc(s)}</div>` : '';
   const logo = show.logo !== false && safeImg(b.logo);

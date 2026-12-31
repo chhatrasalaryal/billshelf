@@ -16,6 +16,10 @@ Invoices for every business you run. Each business is its own ledger with its ow
 
 It does not file returns, create e-invoices (IRN) or e-way bills, or sync between devices.
 
+## AI
+
+`worker/worker.js` is a small Cloudflare Worker that uses Workers AI. It turns words or a photo into bill fields and stores nothing. Its address goes in `js/config.js` and in the `connect-src` rule in `app.html`. If it is missing, off, or over its daily limit, `js/reader.js` reads simple sentences without AI. The AI never does the maths.
+
 ## How it is built
 
 Plain HTML, CSS and JavaScript modules. No build step and no server. Data stays in the browser's IndexedDB.
