@@ -36,7 +36,7 @@ export default {
     for (const m of MODELS) try {
       const r = await env.AI.run(m, { messages, temperature: 0.1, max_completion_tokens: 2500, max_tokens: 2500, ...(m.includes('gemma') ? { chat_template_kwargs: { enable_thinking: false } } : {}) });
       const c = r?.choices?.[0]?.message?.content ?? r?.response; return send({ bill: typeof c === 'object' && c ? c : pickJson(c) });
-    } catch (e) { quota ||= /4006|neurons|allocation/i.test(String(e)); console.error(m, String(e?.message || e).slice(0, 200)); }
+    } catch (e) { quota ||= /4006|neurons|allocation/i.test(String(e)); console.error(m, e?.name, e instanceof SyntaxError ? 'unreadable reply' : String(e?.message || '').slice(0, 160)); }
     return send({ error: quota ? 'quota' : 'ai' }, quota ? 429 : 502);
   },
 };
