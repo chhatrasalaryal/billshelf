@@ -50,7 +50,7 @@ export function applyBill(b, d, biz, items = [], parties = [], change = false) {
   const old = d.lines, lines = (Array.isArray(b?.lines) ? b.lines : []).slice(0, 200).map(l => {
     const nm = str(l?.name, 200); if (!nm && pos(l?.rate) === null) return null; const s = match(nm, items), was = change && old.find(o => o.name === nm), q = pos(l.qty), rate = pos(l.rate), tax = pos(l.tax), x = {};
     for (const cu of biz.custom || []) { const v = str(l.x?.[cu.id] ?? l.x?.[cu.label], 60); if (v && (cu.kind !== 'multiply' || pos(v) !== null)) x[cu.id] = v; }
-    return { name: s && key(s.name) === key(nm) ? s.name : cap(nm), desc: str(l.desc, 500) || s?.desc || '', hsn: str(l.hsn, 12) || s?.hsn || '', qty: String(q === null ? 1 : q), unit: str(l.unit, 15) || s?.unit || '', rate: rate !== null ? String(rate) : s && s.rate !== '' && s.rate != null ? String(s.rate) : '', disc: pos(l.disc) ? String(Math.min(100, pos(l.disc))) : '', tax: String(tax !== null && tax <= 100 ? tax : s?.tax ?? was?.tax ?? biz.defaultTax ?? 0), x };
+    return { name: s && key(s.name) === key(nm) ? s.name : cap(nm), desc: str(l.desc, 500) || s?.desc || '', hsn: str(l.hsn, 12) || s?.hsn || '', qty: String(q === null ? 1 : q), unit: (u => UMAP[u.toLowerCase()] || u)(str(l.unit, 15)) || s?.unit || '', rate: rate !== null ? String(rate) : s && s.rate !== '' && s.rate != null ? String(s.rate) : '', disc: pos(l.disc) ? String(Math.min(100, pos(l.disc))) : '', tax: String(tax !== null && tax <= 100 ? tax : s?.tax ?? was?.tax ?? biz.defaultTax ?? 0), x };
   }).filter(Boolean);
   if (lines.length) d.lines = lines; if (lines.some(l => l.disc) && !biz.cols.disc) biz.cols.disc = true;
   const dv = pos(b?.discount?.value); if (dv !== null || change) { d.disc = dv ? String(dv) : ''; d.discType = b?.discount?.type === 'amt' ? 'amt' : '%'; }
@@ -60,6 +60,7 @@ export function applyBill(b, d, biz, items = [], parties = [], change = false) {
   if (pos(b?.dueDays) !== null && pos(b.dueDays) < 3650) d.due = addDays(d.date, Math.round(pos(b.dueDays)));
   if (str(b?.notes, 1000)) d.notes = str(b.notes, 1000);
   if (pos(b?.paid) && d.type === 'inv') d.payments = [{ id: 'adv' + Date.now(), date: d.date, amount: pos(b.paid), mode: 'Cash', ref: 'Advance' }];
-  return { found: lines.length, check: [...(p.name ? [] : ['the customer’s name']), ...d.lines.filter(l => l.name && l.rate === '').map(l => `the price of ${l.name}`)] };
+  const unsure = (Array.isArray(b?.unsure) ? b.unsure : []).map(u => str(u, 80)).filter(Boolean).slice(0, 5);
+  return { found: lines.length, unsure, check: [...(p.name ? [] : ['the customer’s name']), ...d.lines.filter(l => l.name && l.rate === '').map(l => `the price of ${l.name}`)] };
 }
 export const docType = b => DOC_TYPES[b?.type] ? b.type : 'inv';

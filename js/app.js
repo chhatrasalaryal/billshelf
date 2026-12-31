@@ -71,7 +71,7 @@ async function makeBill(q) {
   try {
     const r = await understand({ ...q, today: iso(), currency: b.currency, columns: b.custom.map(c => c.label) }, aiOn());
     const d = newDoc(docType(r.bill)), res = applyBill(r.bill, d, b, mine('items'), mine('parties')); if (!res.found) throw new Error('I could not find any items in that. Say what you sold and the price, like “2 chairs at 500”.');
-    if (d.date !== iso()) d.no = nextNumber(b, d.type, d.date, S.docs); if (b.cols.disc) put('biz', b); told = { id: d.id, by: r.by, why: r.why, check: res.check }; undo = null; S.meta.typed = ''; start(d);
+    if (d.date !== iso()) d.no = nextNumber(b, d.type, d.date, S.docs); if (b.cols.disc) put('biz', b); told = { id: d.id, by: r.by, why: r.why, check: res.check, unsure: res.unsure }; undo = null; S.meta.typed = ''; start(d);
   } catch (e) { busyBox('ask', false, e.message); }
 }
 async function changeBill(text) {
@@ -79,7 +79,7 @@ async function changeBill(text) {
   try {
     const cur = toBill(doc); for (const l of cur.lines) l.x = Object.fromEntries(b.custom.filter(c => l.x?.[c.id]).map(c => [c.label, l.x[c.id]]));
     const r = await understand({ text, bill: cur, today: iso(), currency: doc.currency, columns: b.custom.map(c => c.label) }, aiOn()), res = applyBill(r.bill, doc, b, mine('items'), mine('parties'), true); if (!res.found) throw new Error('That did not work. Try saying it another way.');
-    undo = was; told = { id: doc.id, by: r.by, changed: true, check: res.check }; await flush(); editor();
+    undo = was; told = { id: doc.id, by: r.by, changed: true, check: res.check, unsure: res.unsure }; await flush(); editor();
   } catch (e) { busyBox('chg', false, e.message); }
 }
 
@@ -145,7 +145,7 @@ const lineRow = (l, i, b) => { const c = b.cols, F = (lab, k, o = {}) => `<label
 const sec = (k, title, now, body) => `<details class="sec" data-sec="${k}"${openSec.has(k) ? ' open' : ''}><summary><b>${title}</b><span>${esc(now || '')}</span></summary><div>${body}</div></details>`;
 function editor() {
   const b = sellerOf(doc, bizOf(doc)), gst = b.taxMode === 'gst', p = doc.party, T = DOC_TYPES[doc.type], draft = doc.status === 'draft', taxed = b.taxMode !== 'none' && !b.composition, note = told?.id === doc.id ? told : null;
-  const said = note ? `<div class="told${note.check.length ? ' need' : ''}"><p><b>${note.check.length ? `Please add ${note.check.join(' and ')}.` : note.changed ? 'Changed. Have a look.' : 'Your bill is filled in. Check the names, prices and quantities.'}</b>${note.by === 'app' && hasAI && note.why ? ` ${esc(note.why)} The app read it without AI, so look closely.` : ''}</p>${undo ? btn('Undo', 'undo', 'small') : ''}</div>` : '';
+  const said = note ? `<div class="told${note.check.length || note.unsure.length ? ' need' : ''}"><p><b>${note.check.length ? `Please add ${esc(note.check.join(' and '))}.` : note.changed ? 'Changed. Have a look.' : 'Your bill is filled in. Check the names, prices and quantities.'}</b>${note.unsure.length ? ` The AI was not sure about: ${esc(note.unsure.join('; '))}.` : ''}${note.by === 'app' && hasAI && note.why ? ` ${esc(note.why)} The app read it without AI, so look closely.` : ''}</p>${undo ? btn('Undo', 'undo', 'small') : ''}</div>` : '';
   main.innerHTML = `<div class="split edit"><form class="side" id="ed"><div class="mtabs"><button type="button" class="on" data-act="mtab" data-arg="0">Fill in</button><button type="button" data-act="mtab" data-arg="1">See the bill</button></div>${said}
   <h3>${doc.type === 'po' ? 'Who are you buying from?' : 'Who is it for?'}</h3><div class="two">${inp('Name', 'party.name', p.name, { list: 'dl-parties' })}${inp('Phone', 'party.phone', p.phone, { type: 'tel' })}</div>
   <h3>What is on it?</h3><ol class="lines">${doc.lines.map((l, i) => lineRow(l, i, b)).join('')}</ol>${btn('+ Add another item', 'addline')}
