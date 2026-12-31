@@ -1,0 +1,7 @@
+Copyright (c) 2027 Sheetal Pandey. All rights reserved.
+
+This source is visible for hosting purposes only. No permission is given to copy,
+modify, distribute, sell or host this software without written consent of the owner.
+
+Third-party parts keep their own licences: jsPDF (MIT), qrcode-generator (MIT),
+and the fonts in /fonts (SIL Open Font License 1.1, see fonts/OFL-LICENSES.txt).

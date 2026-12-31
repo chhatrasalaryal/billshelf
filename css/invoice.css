@@ -1,0 +1,72 @@
+@font-face{font-family:"IBM Plex Sans";src:url(../fonts/plex-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(../fonts/plex-700.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Mukta;src:url(../fonts/mukta-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Mukta;src:url(../fonts/mukta-700.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Martel;src:url(../fonts/martel-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Martel;src:url(../fonts/martel-700.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Khand;src:url(../fonts/khand-600.ttf);font-weight:600;font-display:swap}
+.sheet{position:relative;box-sizing:border-box;background:#fff;color:#1c222b;font:400 12px/1.5 var(--f),"Nirmala UI","Noto Sans Devanagari",sans-serif;font-kerning:none;font-variant-ligatures:none;padding:44px 48px 40px;-webkit-text-size-adjust:none;text-align:left}
+.sheet *{box-sizing:border-box}
+.sheet .pre{white-space:pre-line;overflow-wrap:anywhere}
+.sheet .h{font-weight:700;color:var(--c);margin-bottom:2px}
+.sheet .left>*+.h{margin-top:10px}
+.sheet .top{display:flex;justify-content:space-between;gap:28px}
+.sheet .brand{display:flex;gap:14px;flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.sheet .logo{width:76px;height:76px;object-fit:contain;object-position:0 50%;flex:none}
+.sheet .bname{font-size:20px;line-height:1.25;font-weight:700;margin-bottom:3px}
+.sheet .title{flex:0 0 41%;text-align:right}
+.sheet .tname{font-size:22px;line-height:1.25;font-weight:700;color:var(--c);margin-bottom:6px}
+.sheet .stamp{display:inline-block;border:2px solid #7a828e;color:#7a828e;font-weight:700;padding:0 9px;margin-bottom:6px}
+.sheet .s-Paid{border-color:#1b6b4a;color:#1b6b4a}.sheet .s-Cancelled{border-color:#b3261e;color:#b3261e}
+.sheet .kv{display:flex;justify-content:space-between;gap:12px}.sheet .kv span{color:#5a6472;flex:none}.sheet .kv b{font-weight:700;text-align:right;overflow-wrap:anywhere;min-width:0}
+.sheet .parties{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px;overflow-wrap:anywhere}
+.sheet .pname{font-weight:700;font-size:14px}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet .items{margin-top:22px}
+.sheet th{font-weight:700;text-align:left;vertical-align:bottom;padding:7px 7px;border-bottom:1.5px solid var(--c);color:var(--c)}
+.sheet td{vertical-align:top;padding:7px 7px;border-bottom:1px solid #dfe4ea}
+.sheet .n{text-align:right;white-space:nowrap}.sheet th.n{white-space:normal}
+.sheet .sno{width:34px}.sheet td.item{overflow-wrap:anywhere;min-width:150px}.sheet td.x,.sheet td.hsn{overflow-wrap:anywhere}
+.sheet .iname{font-weight:700}.sheet .idesc{color:#5a6472;font-size:11px;white-space:pre-line}
+.sheet .sum{display:flex;justify-content:space-between;gap:32px;margin-top:14px}
+.sheet .left{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.sheet .legal{margin-top:8px;font-weight:700}
+.sheet .totals{flex:0 0 43%}
+.sheet .t{display:flex;justify-content:space-between;gap:10px;padding:3px 7px}.sheet .t span:last-child{white-space:nowrap}
+.sheet .grand{font-weight:700;font-size:16px;color:var(--c);border-top:1.5px solid var(--c);border-bottom:1.5px solid var(--c);padding:7px;margin-top:5px}
+.sheet .bal{font-weight:700}
+.sheet .hsnsum{margin-top:18px;font-size:11px}.sheet .hsnsum th,.sheet .hsnsum td{padding:4px 7px}
+.sheet .foot{display:flex;gap:26px;margin-top:26px;align-items:flex-end}
+.sheet .bank{flex:0 1 250px}.sheet .qrbox{flex:none;width:132px;font-size:10px;line-height:1.35;text-align:center;overflow-wrap:anywhere}.sheet .qr{display:block;width:104px;height:104px;margin:0 auto 5px}
+.sheet .sign{margin-left:auto;text-align:right;min-width:180px;max-width:230px}.sheet .sign img{display:block;width:170px;height:56px;object-fit:contain;object-position:100% 50%;margin:4px 0 4px auto}.sheet .gap{height:50px}
+.sheet .line{border-top:1px solid #7a828e;padding-top:3px;color:#5a6472}
+.sheet .terms{margin-top:20px;font-size:11px;color:#3b4452}
+.sheet .pageno{position:absolute;right:48px;bottom:14px;font-size:10px;color:#5a6472;white-space:pre}
+.sheet.cont .items:first-child{margin-top:0}
+/* Ledger: boxed, the classic Indian bill book */
+.t-ledger .b,.t-ledger .items{border:1px solid #4a5361;margin-top:0}
+.t-ledger .b+*,.t-ledger .items+*{border-top:0}
+.t-ledger .b{padding:11px 12px}
+.t-ledger .top{padding:0;gap:0}.t-ledger .brand{padding:11px 12px}.t-ledger .title{padding:11px 12px;border-left:1px solid #4a5361}
+.t-ledger .parties{padding:0;gap:0}.t-ledger .parties>div{padding:10px 12px}.t-ledger .parties>div+div{border-left:1px solid #4a5361}
+.t-ledger .items th,.t-ledger .items td{border:1px solid #4a5361;border-width:0 1px 0 0}.t-ledger .items th{border-bottom-width:1px;background:#eef1f5}.t-ledger .items th:last-child,.t-ledger .items td:last-child{border-right:0}
+.t-ledger .sum{padding:0;gap:0}.t-ledger .left{padding:10px 12px}.t-ledger .totals{border-left:1px solid #4a5361;padding:6px 0 0}.t-ledger .grand{border-bottom:0;margin-bottom:0}
+.t-ledger .hsnsum{padding:0}.t-ledger .hsnsum tr:last-child td{border-bottom:0}
+/* Band */
+.t-band .top{background:var(--c);color:#fff;margin:-44px -48px 0;padding:34px 48px 26px}
+.t-band .top .tname,.t-band .top .kv span{color:#fff}.t-band .top .stamp{border-color:#fff;color:#fff}
+.t-band .top .logo{background:#fff}
+.t-band.sheet .items th{background:#eef1f5;border-bottom:0}.t-band .grand{background:var(--c);color:#fff;border:0}
+/* Stripe */
+.t-stripe.sheet{border-left:16px solid var(--c);padding-left:36px}.t-stripe .tname{font-size:30px}.t-stripe.sheet th{color:#1c222b;border-bottom-color:#1c222b}.t-stripe .grand{border-top:0;border-bottom:4px solid var(--c)}
+/* Letterhead */
+.t-letterhead .top{display:block}.t-letterhead .brand{display:block;text-align:center;border-bottom:3px double var(--c);border-bottom-style:solid;border-bottom-width:1.5px;padding-bottom:14px}.t-letterhead .logo{display:block;margin:0 auto 8px;object-position:50% 50%}.t-letterhead .bname{font-size:25px;color:var(--c)}.t-letterhead .title{text-align:center;margin-top:16px}.t-letterhead .tname{font-size:18px}.t-letterhead .tmeta{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;text-align:left}
+/* Compact */
+.t-compact.sheet{font-size:10.5px;line-height:1.4;padding:28px 30px 32px}.t-compact .logo{width:52px;height:52px}.t-compact .bname{font-size:16px}.t-compact .tname{font-size:16px;margin-bottom:2px}.t-compact .parties,.t-compact .items{margin-top:10px}.t-compact.sheet td,.t-compact.sheet th{padding:3px 5px}.t-compact .foot,.t-compact .terms{margin-top:12px}.t-compact .grand{font-size:13px;padding:4px 7px}.t-compact .pageno{right:30px;bottom:9px}
+.p-A5.sheet{font-size:10px;padding:26px 28px 30px}.p-A5 .bname,.p-A5 .tname{font-size:15px}.p-A5 .logo{width:48px;height:48px}.p-A5.sheet td.item{min-width:90px}.p-A5.sheet td,.p-A5.sheet th{padding:4px 4px}.p-A5 .items,.p-A5 .parties{margin-top:12px}.p-A5 .foot{gap:12px;margin-top:12px}.p-A5 .sign{min-width:120px}.p-A5.t-ledger .items,.p-A5.t-ledger .b{margin-top:0}.p-A5.t-band .top{margin:-26px -28px 0;padding:20px 28px 16px}.p-A5 .pageno{right:28px;bottom:9px}
+/* Till roll */
+.t-thermal.sheet{padding:12px 10px 18px;font-size:11px;color:#000}.t-thermal .top,.t-thermal .sum,.t-thermal .foot,.t-thermal .parties{display:block;margin-top:8px}.t-thermal .brand{display:block;text-align:center}.t-thermal .logo{display:block;margin:0 auto 4px;width:60px;height:60px;object-position:50% 50%}.t-thermal .bname{font-size:16px}.t-thermal .title{text-align:center;border-top:1px dashed #000;border-bottom:1px dashed #000;margin-top:6px;padding:4px 0}.t-thermal .tname{font-size:13px;margin:0}.t-thermal .tmeta{text-align:left}.t-thermal .tname,.t-thermal .h,.t-thermal .grand{color:#000}.t-thermal .kv span,.t-thermal .idesc,.t-thermal .terms{color:#000}.t-thermal .items{margin-top:6px}.t-thermal.sheet th,.t-thermal.sheet td{color:#000;padding:3px 0;border-bottom:1px dashed #000}.t-thermal.sheet td{border-bottom:0}.t-thermal.sheet td.item{min-width:0}.t-thermal .sum{display:flex;flex-direction:column-reverse;gap:8px;border-top:1px dashed #000;padding-top:4px}.t-thermal .totals,.t-thermal .left{flex:none}.t-thermal .t{padding:1px 0}.t-thermal .grand{font-size:15px;border-top:1px dashed #000;border-bottom:1px dashed #000;padding:3px 0}.t-thermal .qrbox{margin:8px auto 0;width:auto}.t-thermal .qr{width:120px;height:120px}.t-thermal .terms{text-align:center;margin-top:8px}
+.offpage{position:absolute;left:-10000px;top:0;visibility:hidden}
+@media print{body>*:not(#printroot){display:none!important}#printroot{display:block!important}#printroot .sheet{break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printroot .sheet:last-child{break-after:auto}html,body{background:#fff!important;margin:0!important;padding:0!important}}
+#printroot{display:none}
+.sheet .nw,.sheet td.hsn{white-space:nowrap}
+.sheet .sign img{max-width:100%}.p-A5.sheet .sign{max-width:140px}.p-A5.sheet .bank{flex:0 1 200px}
