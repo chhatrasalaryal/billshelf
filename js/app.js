@@ -327,4 +327,4 @@ addEventListener('pagehide', () => { if (doc && editing) put('docs', doc); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (doc) drawSheet(); else if (location.hash === '#/setup' && setupTab !== 'backup') setupPreview(); }, 120); });
 load(async () => { if (editing || $('#dlg').open || location.hash === '#/setup') return; await load(); if (document.activeElement?.closest?.('.ask')) return; doc = null; route(); }).then(route, e => { console.error(e); main.innerHTML = '<p class="empty">This browser is blocking storage, so invoices cannot be saved. Turn off private browsing, or allow site data, and reload.</p>'; });
 document.fonts.ready.then(() => { if (doc) drawSheet(); });
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && location.protocol === 'https:') { const had = navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !editing && !$('#dlg').open && !S.meta.typed) location.reload(); }); }
